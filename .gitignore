@@ -1,6 +1,7 @@
 **/target
 **/Cargo.lock
 **/input.txt
+**/inputs/*
 
 # Added by cargo
 
