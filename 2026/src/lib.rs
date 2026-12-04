@@ -26,7 +26,7 @@ pub fn input_for_file(
 
 #[macro_export]
 macro_rules! input {
-    ($extra:literal) => {
+    ($extra:expr) => {
         $crate::input_for_file(file!(), $extra).unwrap()
     };
     () => {
