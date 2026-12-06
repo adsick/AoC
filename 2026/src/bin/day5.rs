@@ -1,11 +1,11 @@
 use std::collections::HashSet;
 
-use aoc2026::input;
+use aoc2026::{decimal, input};
 use nom::{
     IResult, Parser,
     branch::alt,
     bytes::tag,
-    character::complete::{char, digit1, multispace0},
+    character::complete::{char, multispace0},
     combinator::value,
     multi::separated_list0,
     sequence::{delimited, preceded, separated_pair},
@@ -49,14 +49,6 @@ impl Op {
     fn oct(n: u32) -> u32 {
         format!("{n:o}").parse().unwrap()
     }
-}
-
-fn from_dec(input: &str) -> Result<u8, std::num::ParseIntError> {
-    input.parse::<u8>()
-}
-
-fn decimal(input: &str) -> IResult<&str, u8> {
-    digit1.map_res(from_dec).parse(input)
 }
 
 fn parse_push(input: &str) -> IResult<&str, Op> {

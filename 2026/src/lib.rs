@@ -4,6 +4,8 @@ use std::{
     path::Path,
 };
 
+use nom::{IResult, Parser as _, character::complete::digit1};
+
 pub fn get_input(
     path: impl AsRef<Path>, // ) -> Map<Lines<impl BufRead>, impl FnMut(Result<String, std::io::Error>) -> String> { // also valid
 ) -> impl Iterator<Item = String> {
@@ -32,4 +34,14 @@ macro_rules! input {
     () => {
         $crate::input_for_file(file!(), "").unwrap()
     };
+}
+
+// parsing
+
+fn from_dec(input: &str) -> Result<u8, std::num::ParseIntError> {
+    input.parse::<u8>()
+}
+
+pub fn decimal(input: &str) -> IResult<&str, u8> {
+    digit1.map_res(from_dec).parse(input)
 }
