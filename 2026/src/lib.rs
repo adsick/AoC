@@ -1,7 +1,10 @@
 use std::{
     fs::File,
     io::{BufRead, BufReader},
+    num::ParseIntError,
     path::Path,
+    str::FromStr,
+    string::ParseError,
 };
 
 use nom::{IResult, Parser as _, character::complete::digit1};
@@ -38,10 +41,10 @@ macro_rules! input {
 
 // parsing
 
-fn from_dec(input: &str) -> Result<u8, std::num::ParseIntError> {
-    input.parse::<u8>()
+fn from_dec<T: FromStr<Err = ParseIntError>>(input: &str) -> Result<T, std::num::ParseIntError> {
+    input.parse::<T>()
 }
 
-pub fn decimal(input: &str) -> IResult<&str, u8> {
+pub fn decimal<T: FromStr<Err = ParseIntError>>(input: &str) -> IResult<&str, T> {
     digit1.map_res(from_dec).parse(input)
 }
